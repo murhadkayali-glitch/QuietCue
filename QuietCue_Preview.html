@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>QuietCue Lite · فاصلة</title>
+<style>:root{--paper:#f5f3eb;--ink:#16332e;--green:#174f43;--line:#d4d9cf;--dim:#566d66;--mint:#b9f6ce;--apricot:#ffb181;--sz:1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+:lang(ar){font-family:Tahoma,"Noto Sans Arabic","Segoe UI",Arial,sans-serif}
+header,main,footer{width:min(1120px,93%);margin:auto}
+header,footer,.heading,.top,.topbar,.count,.row,.tools,.monitor,.cluster,.actions,.settings,.meter,.badge,.brand,.inside,.peek{display:flex;align-items:center;gap:12px}
+header,footer,.heading,.tools,.monitor,.topbar,.inside{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{font:700 23px system-ui,sans-serif;letter-spacing:-1px;gap:10px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:1px solid transparent;border-radius:13px;min-height:44px;padding:8px 15px;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:9px;transition:background .16s;font-weight:600;font-size:14px}
+button:hover{background:#102e2410}button:disabled{cursor:default;opacity:.42}
+button svg,.meter svg{height:19px;width:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c05a23;outline-offset:3px}
+.border,.icon{border-color:#cdd4c9}
+.icon{padding:0;width:45px;font:600 15px system-ui}
+.heading{margin:24px 0 20px}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,2.65vw,35px);line-height:1.45;letter-spacing:-.035em}
+[dir=rtl] h1{letter-spacing:0}
+p{color:var(--dim);font-size:15px;margin-top:5px}
+#stage{display:flex;flex-direction:column;background:#0e2725;color:#f7f6ed;border-radius:25px;min-height:clamp(375px,51vh,555px);padding:26px 32px 0;box-shadow:0 16px 35px -25px #132e24a6;overflow:hidden;position:relative}
+.count,#delay,#clock{font:600 14px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.count{gap:20px;color:#becfc7}#clock{padding-inline-start:18px;border-inline-start:1px solid #36524e;direction:ltr}
+.badge{color:#ffc198;background:#382f25;border:1px solid #67503e;padding:5px 13px;font-weight:600;border-radius:99px;font-size:13px;gap:8px}
+i{width:8px;height:8px;background:currentColor;border-radius:50%}
+.live .badge{color:var(--mint);border-color:#3e6b55;background:#183e35}
+.reading{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:38px 0;gap:26px}
+#cue{font-weight:650;font-size:calc(clamp(35px,4.4vw,60px) * var(--sz));line-height:1.42;letter-spacing:-.025em;max-width:94%;text-wrap:balance;overflow-wrap:anywhere}
+#cue:dir(rtl){letter-spacing:0;line-height:1.68}
+#cue.long{font-size:calc(clamp(26px,3.1vw,42px) * var(--sz))}
+.peek{color:#acbfb7;gap:14px;justify-content:center;font-size:clamp(17px,1.75vw,23px);max-width:90%;min-width:0;flex-wrap:wrap}
+#ahead{overflow-wrap:anywhere}
+small{font-size:12px;font-weight:700;color:var(--mint);letter-spacing:.04em}
+.track{height:4px;display:flex;gap:6px}.track span{flex:1;background:#31504b;border-radius:8px}.track .past{background:#72aa94}.track .now{background:var(--mint)}
+.monitor{padding:18px 0;font-size:14px;color:#c2d6ce;gap:20px;min-height:66px}
+.meter{white-space:nowrap;gap:9px}.meter svg{color:var(--mint)}
+.slots{display:flex;flex:1;justify-content:center;align-items:center;gap:3px;height:27px;min-width:0;direction:ltr;overflow:hidden}
+.slots b{width:4px;flex-shrink:1;height:5px;border-radius:5px;background:#42635e}
+.slots .talk{background:#a7ecc4;height:18px}.slots .silent{background:#edb28e;height:7px}
+.wait{height:6px;width:82px;border-radius:8px;background:#38504b;overflow:hidden}
+#fill{width:0;height:100%;background:var(--apricot)}
+.tools{margin:20px 0}
+.primary{background:var(--green);color:white;padding:12px 22px;font-size:16px;min-height:51px}
+.primary:hover{background:#246757}
+#play.busy{background:#8d3a2c}
+.playmark{border:6px solid transparent;border-left:10px solid currentColor;margin-right:-5px}
+.busy .playmark{width:12px;height:12px;background:currentColor;border:0;border-radius:3px;margin:0}
+.cluster{gap:7px;direction:ltr}html[dir=rtl] #back svg,html[dir=rtl] #forward svg{transform:scaleX(-1)}
+html[dir=rtl] .cluster:first-child{direction:rtl}
+.settings{border:1px solid var(--line);padding:15px 20px;border-radius:16px;font-size:14px;gap:15px}
+.settings p{font-size:14px;margin:0;margin-inline-start:auto}
+#delay{color:var(--green);white-space:nowrap}
+input[type=range]{width:145px;accent-color:var(--green);cursor:pointer}
+footer{color:var(--dim);font-size:13px;margin-top:12px;margin-bottom:16px}footer button{font-size:13px;text-decoration:underline;text-underline-offset:4px;padding-inline:0}
+dialog{margin:auto;background:var(--paper);border:none;padding:26px;border-radius:22px;color:var(--ink);width:min(545px,94%);max-height:90dvh;overflow:auto}
+dialog::backdrop{background:rgba(3,24,18,.65)}
+dialog p{margin:10px 0 16px}
+textarea,#key{border:1px solid #a8b9ae;border-radius:12px;padding:12px;background:white;width:100%}
+textarea{line-height:1.9;resize:vertical}#key{margin-top:7px}.terms{font-size:13px;line-height:1.5}.terms p,.check{font-size:14px;margin:8px 0}
+a{color:#195044}
+.row{justify-content:flex-end;margin-top:19px}.check{display:flex;align-items:flex-start;gap:9px;padding:14px 0}.check input{width:20px;height:20px;flex-shrink:0;accent-color:var(--green)}
+#editNotice{color:#964530}#notice{padding:13px 20px;background:#ffdfc8;border-radius:13px;margin-bottom:15px}
+.inside{display:none}
+.focus{overflow:hidden}.focus #stage{position:fixed;inset:0;z-index:10;border-radius:0;min-height:0;overflow-y:auto;padding-top:4vh}
+.focus #cue{font-size:calc(clamp(33px,5.2vw,80px) * var(--sz))}.focus #cue.long{font-size:calc(clamp(26px,3vw,48px) * var(--sz))}
+.focus .inside{display:flex;justify-content:center;margin-bottom:10px}.inside button{border-color:#6e8c83}
+[hidden]{display:none!important}
+@media (max-width:820px){.settings{flex-wrap:wrap;justify-content:center}.settings p{width:100%;text-align:center}.tools{flex-wrap:wrap;row-gap:14px}.actions{order:-1;width:100%;justify-content:center}#stage{padding:19px 20px 0}#focus{padding:10px}#focus span{display:none}.heading{gap:8px}#desc{font-size:14px}.heading h1{font-size:24px}}
+@media (max-width:580px){header,main,footer{width:92%}header{padding:10px 0}.top{gap:5px}.top button{padding:5px 9px;font-size:13px}.brand{font-size:20px;gap:6px}.brand svg{width:28px}#stage{padding:17px 16px 0;border-radius:19px;min-height:360px}.count{font-size:12px;gap:9px}#clock{padding:0;border:none;font-size:12px}.badge{font-size:11px;padding:5px 9px}.reading{margin:24px 0;gap:17px}#cue{font-size:calc(31px * var(--sz));max-width:100%}.peek{font-size:16px;gap:5px;max-width:100%}.monitor{gap:10px;padding:12px 0;font-size:12px}.slots{gap:2px}.meter{gap:5px}.meter svg{display:none}.wait{width:47px}.tools{margin:14px 0}.tools button{padding:6px 11px;font-size:14px}.actions{gap:8px}.actions button{min-height:49px;flex:1;white-space:nowrap}.settings{padding:11px;font-size:13px;gap:9px}.settings p{font-size:12px}input[type=range]{width:110px}.heading{margin:14px 0}.heading h1{font-size:22px}footer{font-size:11px;gap:5px}footer button{font-size:12px;flex-shrink:0}#edit svg{display:none}.focus #stage{padding:26px 14px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#clipTools{margin:0 auto 16px;border-radius:16px;border:1px solid var(--line);padding:14px 20px}
+#clipHeading{font-size:15px;font-weight:700;margin-bottom:12px}
+#onlyCues,#watch{display:block;width:min(100%,600px);height:auto;aspect-ratio:16/9;margin:auto;background:#0e2725;border-radius:14px}
+#download{display:inline-flex;align-items:center;font-size:15px;font-weight:600;border-radius:12px;text-decoration:none}
+.recopt{border-radius:12px;padding:12px;background:#dfeadf}
+#clipTools .row{justify-content:center;flex-wrap:wrap}
+#record:disabled+span{opacity:.7}
+#clipHeading:before{content:"";display:inline-block;background:#cd673e;width:9px;height:9px;border-radius:50%;margin-inline-end:9px}
+#clipTools.saved #clipHeading:before{background:#1d6959}
+#permission .terms{padding-inline-end:6px}
+#permission .terms p{font-size:14px}
+#permission h2{margin-bottom:9px}
+#permission .check{padding:9px;margin-block:6px}
+#permission label[for=key]{font-size:14px}
+
+#permission{width:min(655px,95%);max-height:94dvh;padding:22px 24px}
+#permission .primaryNotice{font-size:15px;line-height:1.55;margin:7px 0 10px}
+#permission .sdkNotice{padding:13px 15px;border-radius:14px;background:#f7e2c7;color:#4e341f;font-size:14px;line-height:1.55}
+#permission .sdkNotice p{margin:4px 0 0}
+#permission .terms{margin:6px 0 3px;line-height:1.6}
+#permission summary{cursor:pointer;font-weight:700;font-size:14px;padding:7px 0;color:#185546}
+#permission .check{margin:4px 0;padding:8px 9px;line-height:1.55;font-size:14px}
+#permission .check input{margin:1px 0 0}
+#permission .row{margin-top:12px}
+#permission #key{padding:10px 12px}
+@media(max-width:550px){#permission{padding:17px}#permission .check{padding:8px}}
+
+#summary{border-radius:18px;padding:15px 20px;margin-block:0 15px;color:var(--ink);background:#e2eee4}
+.sumHeader,.choices{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.choices{margin:12px 0;font-size:14px}
+.choices select{font:inherit;color:var(--green);border:1px solid #94aea6;background:white;border-radius:10px;padding:9px}
+.sumHeader h2{margin:0;font-size:18px;line-height:1.45}
+#summary dl{margin:10px 0;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px}
+#summary dt,#summary p{font-size:14px}
+#summary p{margin:0}
+#summary dd{font:700 25px system-ui,sans-serif;margin:4px 0;text-align:left;font-variant-numeric:tabular-nums}
+html[dir=rtl] #summary dd{text-align:right}
+#forget{border-color:#94aea6;padding:5px 10px;font-size:13px}
+@media(max-width:540px){#summary dl{grid-template-columns:1fr 1fr}#summary dl div:last-child{grid-column:1/-1}#summary{padding:14px}#summary dt{font-size:13px}.sumHeader h2{font-size:16px}}
+#helpDesk{border:1px solid #b3cbbe;border-radius:14px;padding:15px 20px;margin:0 0 18px}
+#helpDesk summary{cursor:pointer;color:#134c43;font-weight:bold}
+#helpDesk pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 system-ui,sans-serif;background:white;padding:12px;border-radius:10px}
+#helpDesk .buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#profile{max-width:100%}
+#signal{overflow-wrap:anywhere}
+@media(max-width:480px){.brand{font-size:16px}.brand svg{width:22px;flex-shrink:0}.top button{font-size:12px}.meter{max-width:41%}}
+</style></head>
+<body>
+<header><div class="brand" dir="ltr"><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="12" fill="#184c42"/><path d="M10 12h18m-18 7h14m-14 7h8" stroke="#b4f0ce" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="26" r="3" fill="#ffa774"/></svg>QuietCue Lite</div>
+<div class="top"><button id="lang" lang="en">English</button><button id="edit" class="border"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 4 4M5 15 17 3q1-1 2 0l2 2q1 1 0 2L9 19l-6 2z"/></svg><span data-t="edit"></span></button></div>
+</header>
+<main><div class="heading"><div><h1 data-t="title"></h1><p id="desc"></p></div><button id="focus" class="border"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m16 0V4h-4M4 16v4h4m8 0h4v-4"/></svg><span data-t="focus"></span></button></div>
+<section id="stage">
+ <div class="topbar"><div class="badge"><i></i><span id="source"></span></div><div class="count"><span id="lineCount" dir="ltr"></span><span id="clock" dir="ltr">00:00</span></div></div>
+ <div class="reading">
+ <div id="cue" dir="auto" aria-live="polite"></div>
+ <div class="peek"><small data-t="next"></small> <span id="ahead" dir="auto"></span></div>
+ </div>
+ <div class="track" aria-hidden="true" id="track"></div>
+ <div class="monitor">
+   <div class="meter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg><span id="signal"></span></div>
+   <div class="slots" aria-hidden="true" id="bars"></div>
+   <div class="meter"><span id="progressText"></span><div class="wait"><div id="fill"></div></div></div>
+ </div>
+ <div class="inside"><button id="leave" data-t="leave"></button><button id="stopFocus" data-t="stop"></button></div>
+</section>
+<div class="tools">
+  <div class="cluster"><button id="back" class="icon" data-label="back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="forward" class="icon" data-label="forward"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button id="reset" class="icon" data-label="reset"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button></div>
+  <div class="actions"><button id="play" class="primary"><span class="playmark"></span><span id="playText"></span></button><button id="camera" class="border"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg><span id="camText"></span></button></div>
+  <div class="cluster type"><button class="icon" id="smaller" data-label="smaller">A−</button><button class="icon" id="larger" data-label="larger">A+</button></div>
+</div>
+<div id="notice" role="status" hidden></div>
+<details id="helpDesk" hidden><summary data-t="support"></summary>
+<p data-t="noSend"></p><pre dir="ltr" id="ticket"></pre>
+<div class="buttons"><button id="copy" class="border" data-t="copy"></button><bdi>support@presagetech.com</bdi></div></details>
+<section id="summary" hidden aria-labelledby="reportTitle">
+ <div class="sumHeader"><h2 id="reportTitle"></h2><button class="border" id="forget" data-t="clearReport"></button></div>
+ <dl>
+  <div><dt data-t="autoTurns"></dt><dd id="autoCount"></dd></div>
+  <div><dt data-t="manualTurns"></dt><dd id="manualCount"></dd></div>
+  <div><dt data-t="firstTurn"></dt><dd dir="ltr" id="firstTime"></dd></div>
+ </dl>
+ <p id="feedback" role="status"></p>
+</section>
+<section id="clipTools" hidden>
+ <div id="clipHeading" data-t="clipOn"></div>
+ <canvas id="onlyCues" width="1280" height="720" hidden></canvas>
+ <div id="review" hidden><video id="watch" playsinline controls muted></video>
+ <div class="row"><a id="download" class="primary" data-t="download"></a><button class="border" id="discard" data-t="discard"></button></div></div>
+</section>
+<div class="settings"><label for="sensitivity" data-t="wait"></label><input type="range" min="650" max="2400" step="50" value="1150" id="sensitivity"><output id="delay" for="sensitivity" dir="ltr"></output><p data-t="tip"></p></div>
+</main>
+<footer><span data-t="privacy"></span><button id="info" data-t="how"></button></footer>
+<dialog id="editor"><form id="scriptForm"><h2 data-t="edit"></h2><p data-t="editorHelp"></p><textarea id="script" dir="auto" spellcheck="false" maxlength="5400" rows="8" required></textarea><p id="editNotice" role="alert"></p><div class="row"><button type="button" data-close data-t="cancel"></button><button type="submit" class="primary" data-t="apply"></button></div></form></dialog>
+<dialog id="manual"><h2 data-t="how"></h2><p data-t="manualA"></p><p data-t="manualB"></p><p data-t="manualC"></p><div class="row"><button data-close class="primary" data-t="close"></button></div></dialog>
+<dialog id="permission"><h2 data-t="camTitle"></h2><div id="instructions"></div>
+<div id="requireDesktop" hidden><p data-t="desktop"></p><div class="row"><button class="primary" data-close data-t="close"></button></div></div>
+<div id="consentUI" hidden>
+<p class="primaryNotice" data-t="purpose"></p>
+<div class="sdkNotice"><strong data-t="external"></strong><p data-t="processing"></p></div>
+<details class="terms" id="fullNotice"><summary data-t="details"></summary>
+<p data-t="retention"></p><p data-t="records"></p><p data-t="appterms"></p>
+<a href="https://presagetech.com/legal/privacy-policy" target="_blank" rel="noreferrer noopener" data-t="sdkprivacy"></a></details>
+<label class="check"><input type="checkbox" id="agree" autocomplete="off"><span data-t="confirm"></span></label>
+<label class="check"><input type="checkbox" id="insights" autocomplete="off"><span data-t="consentInsights"></span></label>
+<label class="check recopt"><input type="checkbox" id="record" autocomplete="off"><span id="clipLabel" data-t="optIn"></span></label>
+<div class="choices"><label for="profile" data-t="quality"></label>
+<select id="profile" autocomplete="off"><option value="lite" data-t="lite" selected></option><option value="auto" data-t="auto"></option></select></div>
+<div class="choices"><label for="cameraIndex" data-t="chooseDevice"></label>
+<select id="cameraIndex" autocomplete="off"><option value="" data-t="defaultDevice"></option></select></div>
+<label for="key" data-t="key"></label><input type="password" id="key" autocomplete="off" maxlength="1500" placeholder="SmartSpectra API key" dir="ltr" spellcheck="false">
+<div class="row"><button data-close data-t="cancel"></button><button id="connect" disabled class="primary" data-t="consentStart"></button></div></div></dialog>
+<script>
+/* Pure transition rule shared by the offline simulator and the camera path.
+   A pause is counted only after evidence of speaking, never after missing data. */
+(function(root) {
+  class Beat {
+    constructor(delay=1150) {this.delay=delay;this.reset()}
+    reset(){ this.last=null;this.voice=0;this.pause=0;this.prev=false;this.phase='ready' }
+    sample(time, talking, reliable=true){
+      if(!reliable || typeof talking!=='boolean' || !Number.isFinite(time)){
+        this.reset();this.phase='lost';return false
+      }
+      if(this.last!==null && time<=this.last) return false;
+      if(this.last!==null && time-this.last>420) this.reset();
+      const dt=this.last===null?0:time-this.last;
+      this.last=time;
+      if(talking){
+        if(this.prev) this.voice+=dt;
+        this.pause=0;
+        this.phase=this.voice>=680?'armed':'speech';
+      } else {
+        if(!this.prev)this.pause+=dt;
+        const armed=this.voice>=680;
+        if(!armed && this.pause>240) this.voice=0;
+        this.phase=armed?'pause':'ready';
+        if(armed && this.pause>=this.delay){this.reset();return true}
+      }
+      this.prev=talking;return false
+    }
+    fraction(){return this.phase==='pause'?Math.min(1,this.pause/this.delay):0}
+  }
+  if(typeof module!=='undefined') module.exports=Beat;
+  else root.Beat=Beat;
+})(globalThis);
+
+// This visible second view paints a cue, pause gate and binary speech samples.
+// It never gets camera frames, audio, a key, a desktop or a screen-capture stream.
+function makeClipView(canvas, display, problem){
+  let g=null;
+  let stream, rec, started, chunks=[],url=null, current=null,lastTime=0;
+  let closing=false, lastRender=0, frozenAt=0;
+  const trace=Array(65).fill(null);
+  const C='#b4efc6', P='#ffad80', N='#f8f6ec', M='#a9c1b8';
+  const supported=!!(canvas.getContext&&canvas.captureStream&&window.MediaRecorder&&MediaRecorder.isTypeSupported);
+  const mime=supported&&['video/webm;codecs=vp8','video/webm','video/mp4'].find(s=>MediaRecorder.isTypeSupported(s));
+  function rect(x,y,w,h,color,r=0){
+    g.fillStyle=color;g.beginPath();
+    if(g.roundRect)g.roundRect(x,y,w,h,r);
+    else g.rect(x,y,w,h);
+    g.fill()
+  }
+  function word(s,x,y,size,color=N,weight=600,align='left',face='Arial, sans-serif',max=1160){
+    g.font=weight+' '+size+'px '+face;g.fillStyle=color;g.textAlign=align;
+    g.direction=/[\u0600-\u06ff]/.test(String(s))?'rtl':'ltr';g.fillText(s,x,y,max)
+  }
+  function split(cue,size){
+    const out=[];let line='';g.font='bold '+size+'px Arial, sans-serif';
+    for(const token of cue.split(/\s+/)){
+      const next=line?line+' '+token:token;
+      if(line&&g.measureText(next).width>1090){out.push(line);line=token}
+      else line=next
+    }
+    if(line)out.push(line);return out
+  }
+  function render(){
+    if(!current)return;
+    const {cue,index,total,delay,signal,fraction,armed,ended,autoSteps,manualSteps}=current;
+    const now=closing?frozenAt:performance.now();lastRender=now;
+    if(now-lastTime>=90){trace.push(signal);trace.shift();lastTime=now}
+    const seconds=Math.floor((now-started)/1000);
+    const pad=n=>String(n).padStart(2,'0');
+    const elapsed=pad(Math.floor(seconds/60))+':'+pad(seconds%60);
+    const col=signal===null?M:signal?C:P;
+    rect(0,0,1280,720,'#0d2624');rect(48,47,55,55,C,15);
+    rect(61,62,29,4,'#133c32',2);rect(61,72,22,4,'#133c32',2);rect(61,82,13,4,'#133c32',2);
+    word('QuietCue',122,87,40,N,700);
+    word((closing?'Last reading   /   ':'Live rehearsal   /   ')+elapsed,1220,83,28,M,600,'right');
+    rect(48,132,1184,2,'#2c4c44');
+    word('CUE  '+pad(index+1)+'  /  '+pad(total),640,190,23,C,700,'center');
+    let sz=67,rows=split(cue,sz);
+    while(rows.length>2&&sz>36){sz-=3;rows=split(cue,sz)}
+    rows.forEach((line,i)=>word(line,640,320+(i-(rows.length-1)/2)*sz*1.34,sz,N,700,'center','Arial, sans-serif',1100));
+    rect(48,433,1184,6,'#31554b',3);rect(48,433,1184*(index+1)/total,6,C,3);
+    word('SmartSpectra SDK   /   Face motion',50,495,24,M);
+    word('TALKING = '+(signal===null?'—':signal?'1':'0'),50,551,38,col,700,'left','monospace');
+    word(signal===null?'Signal unclear':signal?'Speech motion':'Quiet',410,548,25,col);
+    trace.forEach((n,i)=>{const h=n===null?4:n?43:12;rect(50+i*10,619-h/2,6,h,n===null?'#3c5c55':n?C:P,3)});
+    rect(749,474,2,180,'#355349');
+    word('Pause threshold   '+(delay/1000).toFixed(2)+' s',800,495,24,M);
+    word(closing?(ended?'Complete':'Stopped'):signal===null?'Waiting for signal':fraction>0?'Holding a pause':armed?'Ready for a pause':'Waiting for speech',800,550,29,N);
+    rect(800,610,421,15,'#35544c',7);
+    if(fraction>0)rect(800,610,421*fraction,15,P,7);
+    word('No audio or camera frames in this clip',50,688,21,M,500);
+    word('Line changes    /    Automatic  '+autoSteps+'     Manual  '+manualSteps,1220,688,22,C,600,'right');
+  }
+  function detach(){stream?.getTracks().forEach(track=>track.stop());stream=null}
+  function clear(){if(url)URL.revokeObjectURL(url);url=null;chunks=[];if(!rec){g?.clearRect(0,0,1280,720);current=null;trace.fill(null)}}
+  function start(sample){
+    if(!mime||rec)return false;
+    if(!g)g=canvas.getContext('2d',{alpha:false});
+    if(!g)return false;
+    clear();closing=false;current=sample;started=performance.now();lastTime=0;render();
+    try{
+      stream=canvas.captureStream(12);
+      const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2200000});
+      rec=recorder;
+      recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
+      recorder.onerror=()=>{rec=null;detach();clear();problem()};
+      recorder.onstop=()=>{
+        if(rec!==recorder)return;
+        rec=null;detach();const type=recorder.mimeType||mime;
+        const data=new Blob(chunks,{type});clear();
+        if(!data.size){problem();return}
+        url=URL.createObjectURL(data);
+        display(url,type.includes('mp4')?'mp4':'webm')
+      };
+      recorder.start(1000);return true;
+    }catch{rec=null;detach();clear();return false}
+  }
+  function update(sample){
+    if(rec?.state==='recording'&&!closing){
+      current=sample;
+      if(performance.now()-lastRender>=75)render()
+    }
+  }
+  function stop(){
+    if(rec?.state!=='recording'||closing)return;
+    // Camera capture stops independently. Hold only the final canvas reading
+    // so a slow video encoder has time to include the last cue and counts.
+    closing=true;frozenAt=performance.now();const recorder=rec;
+    function holdLast(){
+      if(rec!==recorder||recorder.state!=='recording')return;
+      render();
+      try{stream.getVideoTracks()[0]?.requestFrame?.()}catch{}
+    }
+    holdLast();
+    for(const wait of [160,450,850])setTimeout(holdLast,wait);
+    setTimeout(()=>{if(rec===recorder&&recorder.state==='recording')recorder.stop()},1350);
+  }
+  return {start,update,stop,clear,enabled:!!mime,active:()=>!!rec}
+}
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const text={
+ quality:['إعداد التصوير المطلوب','Capture request'],
+ lite:['خفيف · 640×480 · 30 إطارًا/ث','Lite · 640×480 · 30 fps'],
+ auto:['تلقائي حسب الكاميرا','Camera default'],
+ dark:['زد الإضاءة أمامك','Add light in front of you'],bright:['خفّف الضوء المباشر','Reduce glare'],
+ center:['واجه الكاميرا في وسط الصورة','Face the camera and center yourself'],
+ further:['ابتعد قليلًا','Move back a little'],closer:['اقترب قليلًا','Move a little closer'],
+ steady:['خفّف حركة الرأس','Keep your head still'],adjusting:['جارٍ ضبط الكاميرا','Camera adjusting'],
+ lowRate:['بطء التصوير · زد الإضاءة','Slow frames · add light'],
+ server:['S6 · أبلغت مكتبة Presage عن خطأ في الخدمة. أوقف المحاولات مؤقتًا.','S6 · The SDK reported a server error. Pause attempts for now.'],
+ support:['عرض مسودة لدعم Presage','Show Presage support draft'],
+ noSend:['راجع النص وانسخه إذا رغبت. لا يُرسل شيء تلقائيًا. لا تضف مفتاحك.','Review and copy this text if useful. No message is sent automatically. Never add your API key.'],
+ copy:['نسخ النص','Copy text'],copied:['تم النسخ','Copied'],manualCopy:['حدّد النص وانسخه','Select and copy the text'],
+ cameraReport:['ملخّص تجربة الكاميرا','Camera session recap'],
+ simReport:['ملخّص المحاكاة · بلا كاميرا','Simulation recap · no camera'],
+ autoTurns:['انتقالات تلقائية','Automatic changes'],manualTurns:['انتقالات يدوية','Manual changes'],
+ firstTurn:['أول انتقال تلقائي من بدء الجلسة','First automatic change from session start'],
+ clearReport:['مسح الملخّص','Clear recap'],
+ trySim:['تدرّب على توقيت الوقفات هنا. تتطلب تجربة الكاميرا الحقيقية تشغيل النسخة المحلية.','Practise pause timing here. Use the local camera mode to check real speech motion.'],
+ verify:['تقدّم النص تلقائيًا. إن سجّلت العرض، راجع لحظة الانتقال في الفيديو قبل حفظه. يبدأ توقيت الفيديو عند وصول الإشارة.','A pause advanced the script. If you recorded a clip, verify the transition before saving. Video time starts with the first signal.'],
+ noTurn:['لم ينتقل النص تلقائيًا. ابدأ من السطر الأول، واقرأ لأكثر من ثانية ثم توقّف ثانيتين عند الإعداد الافتراضي.','No automatic change. Start at the first line, speak for over a second, then pause for two at the default setting.'],
+ oneCue:['اختر نصًا من سطرين أو أكثر لاختبار الانتقال التلقائي.','Try at least two lines to test automatic changes.'],
+ sparse:['الإشارة متقطّعة. حسّن الإضاءة وأغلق تطبيقات الفيديو الأخرى ثم جرّب مجدّدًا.','Signal updates are too far apart. Improve the lighting and close other video apps before retrying.'],
+ chooseDevice:['الكاميرا حسب ترتيب الأجهزة','Camera by device order'],
+ defaultDevice:['الكاميرا الافتراضية','System default'],
+ nthDevice:['كاميرا رقم ','Camera '],
+ optIn:['اختياري · سجّل عرضًا محليًا للنص ومؤشّر الكلام وتغيّر السطور بلا صوت أو وجه. ستظهر معاينة للحفظ بعد الإيقاف. تجنّب النصوص الخاصة.','Optional · Record a local clip of the cues, speech signal and line changes. No audio or face. Review it after stopping. Do not use private text.'],
+ clipOn:['التسجيل جارٍ للعرض أدناه فقط. أوقف الجلسة لإتاحة الحفظ.','Recording this view only. Stop the session to review.'],
+ clipReady:['راجع الفيديو قبل حفظه. لا يُرفع تلقائيًا وسيفقد عند إغلاق الصفحة أو بدء تسجيل جديد.','Review this clip. It stays local until you save it. Closing this page or starting another capture discards it.'],
+ clipFailed:['تعذّر تسجيل العرض في هذا المتصفح. استخدم إصدارًا حديثًا من كروم أو إيدج.','Clip capture failed. Try a current version of Chrome or Edge.'],
+ download:['حفظ الفيديو','Save video'],discard:['حذف المعاينة','Discard preview'],
+ auth:['تعذّر التحقق من المفتاح. راجعه محليًا ولا تشاركه.','Authentication failed. Check your key privately.'],
+ quota:['نفد رصيد التجربة. توقّف هنا ولا تبدأ اشتراكًا مدفوعًا.','Trial credit exhausted. Stop here without upgrading.'],
+ network:['S5 · أبلغت مكتبة Presage عن خطأ اتصال. راجع مسودة الدعم أدناه قبل أي محاولة أخرى.','S5 · The SDK reported a network error. Review the support draft below before retrying.'],
+ device:['S7 · تعذّر فتح الكاميرا. تحقّق من الإذن وأغلق برامج الفيديو، ثم اختر «تلقائي حسب الكاميرا» إذا كان الوضع الخفيف غير مدعوم.','S7 · Camera unavailable. Check permissions, close video apps and try Camera default if Lite is unsupported.'],
+ metric:['المفتاح غير مخوّل لإشارة الكلام. لا تدفع رسومًا.','This key cannot access TALKING. Do not purchase an upgrade.'],
+ light:['S14 · توقّف القياس بسبب استمرار انخفاض معدل الإطارات. حسّن الإضاءة وأغلق التطبيقات الأخرى.','S14 · Sustained low frame rate. Improve lighting and close other apps.'],
+ package:['تعذّر تحميل مكتبة الكاميرا. فك ضغط المجلد بالكامل واستخدم النظام المدعوم.','Could not load the SDK. Extract the whole folder on a supported computer.'],
+ title:['تدرّب على الإلقاء بإيقاعك','Rehearse at your own pace'],
+ desc:['جرّب كيف تنتقل الجملة عند التوقف عن الكلام.','See the next line arrive when the speaker pauses.'],
+ edit:['حرّر النص','Edit script'], focus:['وضع التركيز','Focus mode'], leave:['خروج من التركيز','Exit focus'],stop:['إيقاف','Stop'],
+ next:['التالي','UP NEXT'],last:['الجملة الأخيرة','Final line'],done:['اكتمل التدريب','Rehearsal complete'],again:['أعد التدريب','Rehearse again'],
+ play:['شغّل المحاكاة','Play simulation'],cam:['وضع الكاميرا','Camera mode'],live:['SmartSpectra · كاميرا نشطة','SmartSpectra · camera on'],
+ off:['الكاميرا متوقفة','Camera off'],demo:['محاكاة بلا كاميرا','Simulation · camera off'],busy:['بدء الكاميرا','Starting camera'],
+ wait:['الوقفة بين الجمل','Pause length'],tip:['تُتجاهل الوقفات القصيرة. يمكنك التنقل يدويًا بالسهمين.','Short pauses are ignored. Arrow keys also change lines.'],
+ privacy:['بلا ميكروفون أو تسجيل لصور الكاميرا','No microphone or camera footage'],how:['كيف يعمل؟','How it works'],
+ back:['الجملة السابقة','Previous line'],forward:['الجملة التالية','Next line'],reset:['من البداية','Reset'],
+ smaller:['تصغير الخط','Smaller text'],larger:['تكبير الخط','Larger text'],
+ ready:['بانتظار الكلام','Waiting'],speech:['بداية كلام','Starting'],armed:['حركة كلام','Speaking'],pause:['وقفة','Pausing'],
+ lost:['إشارة غير ثابتة','No clear signal'],hold:['مهلة الانتقال','Pause gate'],idle:['جاهز للتجربة','Ready to try'],finish:['تمّ','Complete'],
+ editorHelp:['اكتب جملة قصيرة في كل سطر، حتى ٤٠ سطرًا. يظهر النص في الفيديو إذا اخترت التسجيل. تجنّب المعلومات الخاصة.','One short cue per line, up to 40. Video clips include your cues. Omit private details.'],
+ invalid:['استخدم من سطر واحد إلى ٤٠ سطرًا، بحد أقصى ١٢٠ حرفًا للسطر.','Use 1–40 cues, each no longer than 120 characters.'],
+ cancel:['إلغاء','Cancel'],apply:['استخدم النص','Use script'],close:['إغلاق','Close'],
+ manualA:['تُحاكي النسخة التجريبية نمطًا من الكلام والوقفات بلا تصوير. ابدأ المحاكاة، ثم غيّر طول الوقفة. يُظهر الشريط الأخضر حركة كلام والبرتقالي سكونًا.','The offline simulation replays speech and rest without a camera. Start it and adjust the pause length. Green bars indicate speaking and orange bars indicate stillness.'],
+ manualB:['في النسخة الحية يقدّر البرنامج حركة الكلام بصريًا. اقرأ جملة قصيرة ثم توقّف. بعد نحو ٠٫٧ ثانية من حركة الكلام، تنقلك وقفة كافية جملة واحدة. لا يفهم الكلمات، وقد يخطئ مع تغيّر الإضاءة أو حركات الفم.','Live mode estimates speech visually. Say a short line, then pause. After about 0.7 seconds of speech motion, a sustained pause advances one cue. It cannot recognize words. Lighting or other mouth movements can cause mistakes.'],
+ manualC:['استخدم السهمين للتصحيح. يوقف زر المسافة الجلسة. للخروج من وضع التركيز اضغط زر الخروج أو Esc. إذا غادرت الصفحة أثناء البث، تُوقَف الجلسة.','Use arrows to correct a cue. Space stops playback. Exit focus with Escape. Hiding this tab stops the camera session.'],
+ desktop:['هذه معاينة مستقلة. جرّب المحاكاة الآن. للتشغيل بالكاميرا استخرج حزمة QuietCue على حاسوب شخصي وشغّلها محليًا بعد قراءة التعليمات. لا تُدخل أي مفتاح في ملف المعاينة.','This standalone preview uses simulation only. For the camera, extract the QuietCue package on a personal computer and follow the local setup instructions. Never enter a key in a preview file.'],
+ camTitle:['قبل تشغيل الكاميرا','Before starting the camera'],
+ purpose:['للبالغين فقط، وبوجودك وحدك أمام الكاميرا. يقدّر SmartSpectra حركة الكلام بصريًا. لا يطلب التطبيق صوتًا أو نبضًا، ولا يسجّل صور الكاميرا أو يرسل نص الإلقاء.','Adults only. Use the camera alone. SmartSpectra estimates talking visually. This app does not request audio or pulse, record camera images or transmit your script.'],
+ external:['معالجة خارجية لا يمكن تعطيلها في وضع الكاميرا','Required external processing in camera mode'],
+ processing:['بحسب سياسة بريسيج، تبقى الصور على جهازك وتُرسل قياسات مشتقة تلقائيًا إلى بريسيج في الولايات المتحدة وتُشارك مع أنثروبيك للتحليل. تحتفظ بريسيج بالطلبات والنتائج ما دام الحساب نشطًا، وتحذفها عادة خلال ٦٠ يومًا من إغلاقه. لم تحدد السياسة هل تشمل هذه القياسات مؤشّر الكلام وحده. يمكنك الإلغاء واستخدام المحاكاة بلا إرسال.','Presage says images stay on the device. Derived measurements are sent automatically to Presage in the US and shared with Anthropic for AI analysis. Presage keeps requests and results while the account is active, generally deleting them within 60 days of closure. The policy does not specify which values are sent for speech-only sessions. Cancel for offline simulation.'],
+ details:['تفاصيل الاستخدام والحفظ والحذف وشروط التجربة','Usage, retention, deletion and rehearsal terms'],
+ retention:['نوقف التقارير الاختيارية فقط. تبقى المصادقة وتسليم النماذج وبيانات الاستخدام والتحليلات فعّالة. تتلقى بريسيج معلومات الجهاز وعنوان الاتصال. قد تحتفظ بسجلات الاستخدام حتى ٣٦٥ يومًا، وبسجلات الأمان والتدقيق حتى سبع سنوات. برنامجنا لا يرسل نص الإلقاء ولا يضيف طلبات نصية للتحليل. لإيقاف الجلسة اضغط إيقاف. لطلب حذف بيانات بريسيج تواصل مع support@presagetech.com.','Optional telemetry is off. Authentication, model delivery, usage records and AI Insights continue. Presage receives device information and IP addresses. Usage may be retained up to 365 days, security and audit logs up to seven years. QuietCue supplies no prompt and does not transmit the rehearsal script. Stop ends the session. Contact support@presagetech.com to request deletion of Presage records.'],
+ consentInsights:['أوافق على نقل البيانات ومعالجة القياسات تلقائيًا لدى بريسيج وأنثروبيك كما ورد أعلاه.','I consent to the data transfer and automatic processing by Presage and Anthropic described above.'],
+ records:['المفتاح للخادم المحلي في الذاكرة فقط، ويستخدمه المورّد للمصادقة. يُمسح شريط الإشارة عند التوقف. يبقى ملخّص الانتقالات في الصفحة حتى مسحه أو بدء تدريب جديد أو إغلاق الصفحة. إن اخترت التسجيل، يحتفظ الفيديو بالنص وتغيّر الإشارة. تبقى المعاينة حتى حذفها أو بدء تسجيل جديد أو إغلاق الصفحة. احذف النسخة المنزّلة من جهازك إذا رغبت. تجنّب المعلومات الصحية وظهور أي شخص آخر. تتوقف الجلسة بعد ٣ دقائق كحد أقصى.','The key is passed to the local process in memory and used for provider authentication. Stop clears the activity strip. Counts and the first change time stay on this page until you clear them, start again or close the page. Optional clips include cues and signal history. Discard the preview, make another recording or close the page to clear it. Delete downloads separately. No health information or bystanders. Sessions are limited to three minutes.'],
+ appterms:['شروط هذه التجربة تحكم التطبيق. يُمنع التشخيص والعلاج والهندسة العكسية. لا يقدم المورّد ضمانًا أو يتحمل مسؤولية بالقدر الذي يسمح به القانون. وجّه الاستفسارات إلى مطوّر نسختك.','These rehearsal terms govern the app. No diagnosis, treatment or reverse engineering. To the extent allowed by law, Presage disclaims warranties and liability. Address app questions to your build provider.'],
+ sdkprivacy:['سياسة خصوصية بريسيج','Read the SDK privacy policy'],
+ confirm:['عمري ١٨ عامًا أو أكثر، وأنا وحدي وأوافق على ما سبق وعلى تشغيل الكاميرا لهذا التدريب.','I am 18 or older and alone. I accept the above and consent to camera processing for this session.'],
+ key:['مفتاح بريسيج الخاص بك على جهازك فقط','Presage key · enter only on your own computer'],consentStart:['أوافق وأبدأ','Agree and start'],
+ sdk:['تعذّر بدء الإشارة أو استمرارها. راجع صلاحية المفتاح وإذن الكاميرا والاتصال. لم تُشغّل المحاكاة تلقائيًا.','Live signal unavailable. Check the key, camera permissions and connection. Simulation was not substituted.'],
+ multiple:['توقّفت الكاميرا لاكتشاف أكثر من وجه.','Camera stopped because multiple faces were detected.'],
+ limit:['انتهت مهلة الدقائق الثلاث. أوقفت الكاميرا.','Camera stopped at the three-minute limit.'],
+ hidden:['توقفت الجلسة عند مغادرة الصفحة.','Session stopped because the page was hidden.'],
+ frame:['اجلس وحدك في ضوء جيد، واترك وجهك ظاهرًا.','Sit alone in good light with your face in view.'],
+ nodata:['لا توجد إشارة مستقرة. توقفت الجلسة. راجع الإضاءة وموقعك أمام الكاميرا.','No reliable signal. Session stopped. Check lighting and framing.']
+};
+const scripts=[['لكل متحدث إيقاعه الخاص.','أحيانًا أحتاج إلى لحظة لأفكّر.','وعندما أتوقّف بعد جملتي،','تظهر الجملة التالية دون أن ألمس الشاشة.','هكذا أركّز على الفكرة.'],
+ ['Every speaker has a different rhythm.','Sometimes I need a moment to think.','When I pause after a line,','the next one appears without a tap.','I can keep my attention on the idea.']];
+let lang=0, custom=null, idx=0, scale=1, state='idle', finished=false, started=0, timer=null, source=null, lastGood=0, lastAt=0, waveAt=0, fakeStart=0,controller=null;
+const beat=new Beat(), tr=k=>text[k]?.[lang]||'', lines=()=>custom||scripts[lang], clock=n=>String(n).padStart(2,'0');
+const bars=Array.from({length:48},()=>$('bars').appendChild(document.createElement('b')));
+const live=()=>state==='live'||state==='loading';
+let wantClip=false, autoSteps=0, manualSteps=0, firstAuto=null;
+let lastSample=null, slowGaps=0, slowHint=false, received=false;
+function clearReport(){
+  $('summary').hidden=true;
+  for(const id of ['autoCount','manualCount','firstTime','reportTitle','feedback'])$(id).textContent='';
+  firstAuto=null;autoSteps=manualSteps=0;received=false;slowHint=false;lastSample=null;slowGaps=0;
+}
+function report(wasLive){
+  if(wasLive&&!received)return;
+  $('reportTitle').textContent=tr(wasLive?'cameraReport':'simReport');
+  $('autoCount').textContent=String(autoSteps);$('manualCount').textContent=String(manualSteps);
+  $('firstTime').textContent=firstAuto===null?'—':clock(Math.floor(firstAuto/60))+':'+clock(firstAuto%60);
+  $('feedback').textContent=tr(lines().length<2?'oneCue':!wasLive?'trySim':autoSteps?'verify':slowHint?'sparse':'noTurn');
+  $('summary').hidden=false;
+}
+$('forget').onclick=()=>{clearReport();$('play').focus()};
+const clip=makeClipView($('onlyCues'),(url,ext)=>{
+  $('clipTools').hidden=false;$('clipTools').classList.add('saved');
+  $('clipHeading').dataset.t='clipReady';$('clipHeading').textContent=tr('clipReady');
+  $('onlyCues').hidden=true;
+  $('watch').src=url;
+  $('download').href=url;$('download').download='QuietCue_Live.'+ext;
+  $('review').hidden=false;
+  $('camera').disabled=state!=='idle';
+  focusMode(false);
+  if(!document.hidden&&$('notice').hidden)$('summary').scrollIntoView({block:'nearest'});
+},()=>{wantClip=false;$('clipTools').hidden=true;note('clipFailed');$('camera').disabled=state!=='idle'});
+function discard(){
+  if(clip.active())return;
+  $('watch').pause();$('watch').removeAttribute('src');$('watch').load();
+  $('download').removeAttribute('href');$('review').hidden=true;
+  $('clipTools').hidden=true;$('clipTools').classList.remove('saved');
+  $('onlyCues').hidden=true;clip.clear();
+}
+function snapshot(){
+  return {autoSteps,manualSteps,cue:lines()[idx],index:idx,total:lines().length,delay:beat.delay,signal:source,
+    fraction:beat.fraction(),armed:beat.phase==='armed',ended:finished}
+}
+function clipTick(){
+  if(state!=='live'||!wantClip)return;
+  if(!clip.active()){
+    discard();
+    $('onlyCues').hidden=false;
+    $('clipTools').hidden=false;
+    $('clipHeading').dataset.t='clipOn';$('clipHeading').textContent=tr('clipOn');
+    if(!clip.start(snapshot())){wantClip=false;$('clipTools').hidden=true;note('clipFailed');return}
+  }
+  clip.update(snapshot());
+}
+$('discard').onclick=discard;
+let cameraTip='',attemptTime='',requestMode='';
+function supportDraft(reason){
+  $('helpDesk').hidden=true;$('helpDesk').open=false;
+  $('ticket').textContent='';$('copy').textContent=tr('copy');
+  if(!['network','server','light'].includes(reason))return;
+  const code=({network:'5 (network)',server:'6 (server)',light:'14 (sustained low frame rate)'})[reason];
+  $('ticket').textContent=[
+    'Subject: SmartSpectra 3.5.0 on Windows x64 | error '+code,
+    '', 'Hello Presage Support,','',
+    'My QuietCue application uses the Node SDK 3.5.0 on Windows x64 with Node 24.24.0. I request only TALKING and have disabled optional telemetry.',
+    'Camera session request at '+attemptTime+' (UTC).',
+    'Requested capture settings: '+requestMode+'. Actual capture rate is unknown.',
+    'SDK error: '+code+'. Stable TALKING data before failure: '+(received?'yes':'no')+'.',
+    '', 'Can you check authorization for TALKING and the camera requirements for this SDK version? What supported Windows settings or non-sensitive diagnostics would you recommend?',
+    '', 'Thank you.'
+  ].join('\n');
+  $('helpDesk').hidden=false
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('ticket').textContent);$('copy').textContent=tr('copied')}catch{$('copy').textContent=tr('manualCopy')}};
+function note(k){$('notice').textContent=k?tr(k):'';$('notice').hidden=!k}
+function paint(){
+  $('source').textContent=tr(state==='loading'?'busy':state==='live'?'live':state==='sim'?'demo':'off');
+  $('stage').classList.toggle('live',live());
+  $('playText').textContent=tr(state!=='idle'?'stop':finished?'again':'play');
+  $('play').classList.toggle('busy',state!=='idle');
+  $('camText').textContent=tr('cam');
+  $('camera').disabled=state!=='idle'||clip.active();
+  $('stopFocus').hidden=state==='idle';
+  $('cue').textContent=lines()[idx];
+  $('cue').classList.toggle('long',lines()[idx].length>64);
+  $('lineCount').textContent=clock(idx+1)+' / '+clock(lines().length);
+  $('ahead').textContent=finished?tr('done'):lines()[idx+1]||tr('last');
+  $('ahead').previousElementSibling.hidden=finished||!lines()[idx+1];
+  $('track').replaceChildren(...lines().map((_,i)=>{const a=document.createElement('span');a.className=i===idx?'now':i<idx?'past':'';return a}));
+  $('back').disabled=idx===0;
+  $('forward').disabled=idx===lines().length-1;
+  $('delay').textContent=(beat.delay/1000).toFixed(2)+' s';
+  $('lang').textContent=lang?'العربية':'English';
+  $('lang').lang=lang?'ar':'en';
+  $('script').ariaLabel=tr('edit');
+  $('focus').ariaLabel=tr('focus');
+  meter();
+}
+function put(id,s){const el=$(id);if(el.textContent!==s)el.textContent=s}
+function meter(){
+  if(state==='live') put('source','SmartSpectra · TALKING '+(source==null?'—':source?'1':'0'));
+  put('signal',tr(finished?'finish':state==='idle'?'idle':cameraTip||beat.phase));
+  put('progressText',beat.phase==='pause'?(beat.fraction()*100).toFixed(0)+'%':tr('hold'));
+  const fill=Math.round(beat.fraction()*100)+'%';if($('fill').style.width!==fill)$('fill').style.width=fill;
+}
+function locale(){
+  $('cameraIndex').length=1;
+  for(let i=0;i<8;i++)$('cameraIndex').add(new Option(tr('nthDevice')+(i+1),String(i)));
+  document.documentElement.lang=lang?'en':'ar';document.documentElement.dir=lang?'ltr':'rtl';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+  document.querySelectorAll('[data-label]').forEach(el=>{el.ariaLabel=tr(el.dataset.label);el.title=tr(el.dataset.label)});
+  $('desc').textContent=tr('desc');paint();
+}
+function clearWave(){bars.forEach(a=>a.className='');source=null;waveAt=0}
+function stop(reason){
+  const wasRunning=state!=='idle';
+  if(document.body.classList.contains('focus'))focusMode(false);
+  if(wasRunning)report(live());
+  cameraTip='';supportDraft(reason);
+  if(clip.active()){clip.update(snapshot());clip.stop()}
+  wantClip=false;
+  const was=live();state='idle';clearInterval(timer);timer=null;
+  if(was){controller?.abort();controller=null}
+  beat.reset();clearWave();paint();note(reason);
+  if(wasRunning&&!document.hidden){
+    if(reason)$('notice').scrollIntoView({block:'nearest'});
+    else if(!$('summary').hidden)$('summary').scrollIntoView({block:'nearest'});
+  }
+}
+function goto(n,byPause=false){
+  const dest=Math.max(0,Math.min(n,lines().length-1));
+  if((state==='live'||state==='sim'||state==='loading') && dest!==idx){
+    if(byPause){
+      if(firstAuto===null)firstAuto=Math.floor((performance.now()-started)/1000);
+      autoSteps++;
+    }else manualSteps++;
+  }
+  idx=dest;finished=false;beat.reset();fakeStart=performance.now();paint();
+}
+function tick(ms,signal,good){
+  source=good?signal:null; lastAt=performance.now();if(good)lastGood=lastAt;
+  if(beat.sample(ms,signal,good)){
+    if(idx===lines().length-1){finished=true;stop();return}
+    goto(idx+1,true)
+  }
+  meter();
+}
+function frame(){
+  const now=performance.now(),elapsed=(now-started)/1000;
+  put('clock',clock(Math.floor(elapsed/60))+':'+clock(Math.floor(elapsed%60)));
+  if(state==='sim'){
+    const t=now-fakeStart;
+    // A very short hesitation mid-cue must never turn the page.
+    tick(now,t>380&&(t<1250||(t>1490&&t<2600+(idx%3)*220)),true)
+  }else if(live()){
+    if(now-lastGood>25000)return stop('nodata');
+    if(now-lastAt>550){beat.sample(now,null,false);source=null;meter()}
+  }
+  clipTick();
+  if(now-waveAt>=150&&state!=='idle'){
+    waveAt=now;
+    bars.forEach((b,i)=>{
+      const val=bars[i+1]?.className||(i===bars.length-1&&source!==null?(source?'talk':'silent'):'');
+      if(b.className!==val)b.className=val
+    });
+  }
+}
+function begin(kind){
+  cameraTip='';supportDraft();
+  clearReport();
+  if(finished)idx=0;finished=false;state=kind;beat.reset();clearWave();note();started=lastAt=lastGood=fakeStart=performance.now();
+  $('clock').textContent='00:00';timer=setInterval(frame,80);paint();
+}
+function play(){if(state!=='idle')stop();else begin('sim')}
+function reset(){stop();clearReport();goto(0);$('clock').textContent='00:00'}
+function message(data){
+  if(data.state==='heartbeat')return;
+  if(data.state==='end'){stop(data.cause==='stop'?null:['multiple','limit','auth','quota','network','server','device','metric','light','package'].includes(data.cause)?data.cause:'sdk');return}
+  const ok=data.state==='yes'||data.state==='no';
+  cameraTip=ok?'':data.tip||'lost';
+  if(ok&&state!=='live'){state='live';note();paint()}
+  if(ok){
+    received=true;
+    if(lastSample!==null&&data.ms-lastSample>420)slowGaps++;else slowGaps=0;
+    lastSample=data.ms;
+    if(slowGaps===3){slowHint=true;note('sparse')}
+  }else{lastSample=null;slowGaps=0}
+  tick(data.ms,data.state==='yes',ok);
+}
+async function camera(){
+  if(!window.bridgeToken||!$('agree').checked||!$('insights').checked||!$('key').value.trim()||state!=='idle')return;
+  wantClip=clip.enabled&&$('record').checked;
+  $('watch').pause();
+  const pick=$('cameraIndex').value;
+  const profile=$('profile').value;
+  attemptTime=new Date().toISOString();requestMode=profile==='auto'?'camera default':'640x480 at 30 fps';
+  const body=JSON.stringify({...(profile==='auto'?{profile}:{}),consent:true,insightsConsent:true,key:$('key').value.trim(),...(pick===''?{}:{cameraIndex:Number(pick)})});
+  $('key').value='';$('permission').close();begin('loading');note('frame');
+  const handle=controller=new AbortController();
+  try{
+    const r=await fetch('/session',{method:'POST',headers:{'content-type':'application/json','x-quietcue':window.bridgeToken},body,signal:handle.signal,cache:'no-store'});
+    if(!r.ok)throw Error();
+    const reader=r.body.getReader(),decoder=new TextDecoder();let chunk='';
+    while(!handle.signal.aborted){
+      const {value,done}=await reader.read(); if(done)break;
+      chunk+=decoder.decode(value,{stream:true});const lines=chunk.split('\n');chunk=lines.pop();
+      for(const line of lines){if(handle.signal.aborted)return; if(line)message(JSON.parse(line))}
+    }
+  }catch{}finally{if(controller===handle)stop('sdk')}
+}
+$('lang').onclick=()=>{reset();lang=1-lang;locale()};
+$('play').onclick=play;$('back').onclick=()=>goto(idx-1);$('forward').onclick=()=>goto(idx+1);$('reset').onclick=reset;
+$('camera').onclick=()=>{$('fullNotice').open=false;$('key').value='';$('agree').checked=$('insights').checked=false;$('connect').disabled=true;$('record').checked=false;$('record').disabled=!clip.enabled;if(!clip.enabled)$('clipLabel').textContent=tr('clipFailed');$('requireDesktop').hidden=!!window.bridgeToken;$('consentUI').hidden=!window.bridgeToken;$('permission').showModal();$('permission').scrollTop=0};
+$('permission').onclose=()=>{$('record').checked=false;$('key').value='';$('agree').checked=false;$('insights').checked=false;$('connect').disabled=true};
+$('agree').onchange=$('insights').onchange=$('key').oninput=()=>{$('connect').disabled=!$('agree').checked||!$('insights').checked||!$('key').value.trim()};
+$('connect').onclick=camera;
+$('info').onclick=()=>{if(state!=='idle')stop();$('manual').showModal()};
+$('edit').onclick=()=>{stop();$('script').value=lines().join('\n');$('editNotice').textContent='';$('editor').showModal()};
+$('scriptForm').onsubmit=e=>{
+  e.preventDefault();
+  const arr=$('script').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!arr.length||arr.length>40||arr.some(x=>Array.from(x).length>120)){$('editNotice').textContent=tr('invalid');return}
+  custom=arr;$('editor').close();reset();
+};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function focusMode(on){
+  document.body.classList.toggle('focus',on);
+  document.querySelectorAll('header, .heading,.tools,.settings,footer,#notice,#helpDesk,#summary,#clipTools').forEach(x=>x.inert=on);
+  if(on)$('leave').focus();else $('focus').focus();
+}
+$('focus').onclick=()=>focusMode(true);$('leave').onclick=()=>focusMode(false);$('stopFocus').onclick=()=>stop();
+for(const [k,d] of [['larger',.1],['smaller',-.1]]) $(k).onclick=()=>{
+  scale=Math.max(.7,Math.min(1.6,scale+d));document.documentElement.style.setProperty('--sz',scale);
+};
+$('sensitivity').oninput=e=>{beat.delay=Number(e.target.value);beat.reset();fakeStart=performance.now();paint()};
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.target.closest('input,textarea,video,a,select,[contenteditable]')||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.code==='Escape')focusMode(false);
+  if(e.code==='Space'&&(state!=='idle'||e.target.tagName!=='BUTTON')){e.preventDefault();play()}
+  if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();goto(idx+((e.code==='ArrowRight')===!!lang?1:-1))}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state!=='idle')stop('hidden')});
+window.addEventListener('pagehide',()=>{if(state!=='idle')stop();discard();clearReport();$('key').value='';$('agree').checked=false;$('insights').checked=false;$('connect').disabled=true});
+locale();
+})();
+</script></body></html>

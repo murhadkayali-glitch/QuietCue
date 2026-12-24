@@ -1,0 +1,10 @@
+{
+  "name":"quietcue-rehearsal",
+  "private":true,
+  "version":"0.3.1",
+  "description":"Pause-driven bilingual rehearsal with optional visual speech detection",
+  "main":"run.cjs",
+  "engines":{"node":">=20"},
+  "scripts":{"test":"node --test tests/*.test.cjs","start":"node run.cjs"},
+  "dependencies":{"@smartspectra/node-sdk":"3.5.0"}
+}
