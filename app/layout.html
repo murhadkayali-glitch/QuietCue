@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>QuietCue Lite · فاصلة</title>
+<style>/*STYLES*/</style></head>
+<body>
+<header><div class="brand" dir="ltr"><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="12" fill="#184c42"/><path d="M10 12h18m-18 7h14m-14 7h8" stroke="#b4f0ce" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="26" r="3" fill="#ffa774"/></svg>QuietCue Lite</div>
+<div class="top"><button id="lang" lang="en">English</button><button id="edit" class="border"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 4 4M5 15 17 3q1-1 2 0l2 2q1 1 0 2L9 19l-6 2z"/></svg><span data-t="edit"></span></button></div>
+</header>
+<main><div class="heading"><div><h1 data-t="title"></h1><p id="desc"></p></div><button id="focus" class="border"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m16 0V4h-4M4 16v4h4m8 0h4v-4"/></svg><span data-t="focus"></span></button></div>
+<section id="stage">
+ <div class="topbar"><div class="badge"><i></i><span id="source"></span></div><div class="count"><span id="lineCount" dir="ltr"></span><span id="clock" dir="ltr">00:00</span></div></div>
+ <div class="reading">
+ <div id="cue" dir="auto" aria-live="polite"></div>
+ <div class="peek"><small data-t="next"></small> <span id="ahead" dir="auto"></span></div>
+ </div>
+ <div class="track" aria-hidden="true" id="track"></div>
+ <div class="monitor">
+   <div class="meter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg><span id="signal"></span></div>
+   <div class="slots" aria-hidden="true" id="bars"></div>
+   <div class="meter"><span id="progressText"></span><div class="wait"><div id="fill"></div></div></div>
+ </div>
+ <div class="inside"><button id="leave" data-t="leave"></button><button id="stopFocus" data-t="stop"></button></div>
+</section>
+<div class="tools">
+  <div class="cluster"><button id="back" class="icon" data-label="back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="forward" class="icon" data-label="forward"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button id="reset" class="icon" data-label="reset"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button></div>
+  <div class="actions"><button id="play" class="primary"><span class="playmark"></span><span id="playText"></span></button><button id="camera" class="border"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg><span id="camText"></span></button></div>
+  <div class="cluster type"><button class="icon" id="smaller" data-label="smaller">A−</button><button class="icon" id="larger" data-label="larger">A+</button></div>
+</div>
+<div id="notice" role="status" hidden></div>
+<details id="helpDesk" hidden><summary data-t="support"></summary>
+<p data-t="noSend"></p><pre dir="ltr" id="ticket"></pre>
+<div class="buttons"><button id="copy" class="border" data-t="copy"></button><bdi>support@presagetech.com</bdi></div></details>
+<section id="summary" hidden aria-labelledby="reportTitle">
+ <div class="sumHeader"><h2 id="reportTitle"></h2><button class="border" id="forget" data-t="clearReport"></button></div>
+ <dl>
+  <div><dt data-t="autoTurns"></dt><dd id="autoCount"></dd></div>
+  <div><dt data-t="manualTurns"></dt><dd id="manualCount"></dd></div>
+  <div><dt data-t="firstTurn"></dt><dd dir="ltr" id="firstTime"></dd></div>
+ </dl>
+ <p id="feedback" role="status"></p>
+</section>
+<section id="clipTools" hidden>
+ <div id="clipHeading" data-t="clipOn"></div>
+ <canvas id="onlyCues" width="1280" height="720" hidden></canvas>
+ <div id="review" hidden><video id="watch" playsinline controls muted></video>
+ <div class="row"><a id="download" class="primary" data-t="download"></a><button class="border" id="discard" data-t="discard"></button></div></div>
+</section>
+<div class="settings"><label for="sensitivity" data-t="wait"></label><input type="range" min="650" max="2400" step="50" value="1150" id="sensitivity"><output id="delay" for="sensitivity" dir="ltr"></output><p data-t="tip"></p></div>
+</main>
+<footer><span data-t="privacy"></span><button id="info" data-t="how"></button></footer>
+<dialog id="editor"><form id="scriptForm"><h2 data-t="edit"></h2><p data-t="editorHelp"></p><textarea id="script" dir="auto" spellcheck="false" maxlength="5400" rows="8" required></textarea><p id="editNotice" role="alert"></p><div class="row"><button type="button" data-close data-t="cancel"></button><button type="submit" class="primary" data-t="apply"></button></div></form></dialog>
+<dialog id="manual"><h2 data-t="how"></h2><p data-t="manualA"></p><p data-t="manualB"></p><p data-t="manualC"></p><div class="row"><button data-close class="primary" data-t="close"></button></div></dialog>
+<dialog id="permission"><h2 data-t="camTitle"></h2><div id="instructions"></div>
+<div id="requireDesktop" hidden><p data-t="desktop"></p><div class="row"><button class="primary" data-close data-t="close"></button></div></div>
+<div id="consentUI" hidden>
+<p class="primaryNotice" data-t="purpose"></p>
+<div class="sdkNotice"><strong data-t="external"></strong><p data-t="processing"></p></div>
+<details class="terms" id="fullNotice"><summary data-t="details"></summary>
+<p data-t="retention"></p><p data-t="records"></p><p data-t="appterms"></p>
+<a href="https://presagetech.com/legal/privacy-policy" target="_blank" rel="noreferrer noopener" data-t="sdkprivacy"></a></details>
+<label class="check"><input type="checkbox" id="agree" autocomplete="off"><span data-t="confirm"></span></label>
+<label class="check"><input type="checkbox" id="insights" autocomplete="off"><span data-t="consentInsights"></span></label>
+<label class="check recopt"><input type="checkbox" id="record" autocomplete="off"><span id="clipLabel" data-t="optIn"></span></label>
+<div class="choices"><label for="profile" data-t="quality"></label>
+<select id="profile" autocomplete="off"><option value="lite" data-t="lite" selected></option><option value="auto" data-t="auto"></option></select></div>
+<div class="choices"><label for="cameraIndex" data-t="chooseDevice"></label>
+<select id="cameraIndex" autocomplete="off"><option value="" data-t="defaultDevice"></option></select></div>
+<label for="key" data-t="key"></label><input type="password" id="key" autocomplete="off" maxlength="1500" placeholder="SmartSpectra API key" dir="ltr" spellcheck="false">
+<div class="row"><button data-close data-t="cancel"></button><button id="connect" disabled class="primary" data-t="consentStart"></button></div></div></dialog>
+<script>/*LOCAL*/
+/*SCRIPT*/</script></body></html>
